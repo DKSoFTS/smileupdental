@@ -62,10 +62,10 @@ function Hero() {
         </div>
 
         <p className="animate-rise mt-6 text-xs font-semibold tracking-[0.25em] text-cyan-100/90 uppercase" style={delay(80)}>
-          Dental Clinic · Kathmandu
+          Dentist · Kathmandu, Nepal
         </p>
-        <h1 className="animate-rise mt-2 text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl" style={delay(120)}>
-          Smile Up Dental
+        <h1 className="animate-rise mt-2 text-[1.75rem] leading-tight font-extrabold tracking-tight text-balance sm:text-4xl" style={delay(120)}>
+          Smile Up Dental Clinic
         </h1>
         <p className="animate-rise mt-2 flex items-center gap-1.5 text-sm text-cyan-50/90" style={delay(160)}>
           <FaLocationDot className="text-cyan-200" />
@@ -165,9 +165,9 @@ function LocationCard() {
   )
 }
 
-function SectionLabel({ children, style }) {
+function SectionLabel({ children, style, id }) {
   return (
-    <h2 className="animate-rise mb-3 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-slate-400 uppercase" style={style}>
+    <h2 id={id} className="animate-rise mb-3 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-slate-400 uppercase" style={style}>
       {children}
       <span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
     </h2>
@@ -211,12 +211,36 @@ export default function App() {
           <SectionLabel style={delay(720)}>Latest from us</SectionLabel>
           <LatestPosts style={delay(760)} />
         </section>
+
+        <section aria-labelledby="about-heading" className="mt-8">
+          <SectionLabel id="about-heading">About us</SectionLabel>
+          <div className="rounded-3xl bg-white p-5 text-[15px] leading-relaxed text-slate-600 shadow-sm ring-1 ring-slate-200/80">
+            <p>
+              <strong className="font-semibold text-slate-800">Smile Up Dental Clinic</strong> is a dental clinic in
+              Ranibari, Samakhusi, Kathmandu, caring for patients since 2017. We offer exceptional dental treatment from
+              highly experienced, NMC-registered dentists.
+            </p>
+            <p className="mt-3">
+              Our aim is to help every patient achieve and keep long-term oral health, and the healthy, beautiful smile
+              they deserve.
+            </p>
+          </div>
+        </section>
       </main>
 
       <footer className="mx-auto mt-12 flex w-full max-w-md flex-col items-center gap-2 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">
         <ToothMark className="size-6 text-cyan-600/40" />
-        <p className="text-xs text-slate-400">
-          © {new Date().getFullYear()} Smile Up Dental Clinic Pvt. Ltd.
+        <address className="text-xs leading-relaxed text-slate-500 not-italic">
+          Smile Up Dental Clinic Pvt. Ltd.
+          <br />
+          Ranibari, Samakhusi, Kathmandu, Nepal
+          <br />
+          <a href="tel:+9779846057938" className="underline-offset-2 hover:underline">
+            +977 984-6057938
+          </a>
+        </address>
+        <p className="text-xs text-slate-400" suppressHydrationWarning>
+          © {new Date().getFullYear()}
         </p>
       </footer>
     </div>
