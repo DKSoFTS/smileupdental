@@ -60,3 +60,13 @@ export const location = {
   url: 'https://www.google.com/maps/place/Smile+Up+Dental+Clinic/@27.7299845,85.3150995,17z/data=!3m1!4b1!4m6!3m5!1s0x39eb199bf884dbd7:0x19a3ed14f4aaa1e6!8m2!3d27.7299845!4d85.3176744!16s%2Fg%2F11hzx3dhhl',
   icon: FaLocationDot,
 }
+
+// "Latest from us" section. Each embed loads only after the visitor taps its tab.
+// Set any value to '' to hide that tab.
+export const embeds = {
+  tiktokUsername: 'smileupnepal',
+  // Off for now: Facebook's Page Plugin showed only the page header, not the posts timeline,
+  // when tested in Dec 2026. To try it again, set this to 'https://www.facebook.com/prabhat.shrestha.3557'.
+  facebookPageUrl: '',
+  mapQuery: 'Smile Up Dental Clinic, Samakhusi, Kathmandu',
+}

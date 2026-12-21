@@ -1,5 +1,6 @@
 import { FaArrowRight, FaStar, FaUserDoctor, FaLocationDot } from 'react-icons/fa6'
 import { primaryLinks, socialLinks, location } from './links.js'
+import LatestPosts from './LatestPosts.jsx'
 
 const isExternal = (url) => url.startsWith('http')
 const linkProps = (url) => ({
@@ -205,6 +206,11 @@ export default function App() {
             <LocationCard />
           </section>
         )}
+
+        <section aria-label="Latest from us" className="mt-8">
+          <SectionLabel style={delay(720)}>Latest from us</SectionLabel>
+          <LatestPosts style={delay(760)} />
+        </section>
       </main>
 
       <footer className="mx-auto mt-12 flex w-full max-w-md flex-col items-center gap-2 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">
