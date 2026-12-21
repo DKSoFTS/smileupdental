@@ -1,5 +1,12 @@
-import { FaChevronRight } from 'react-icons/fa6'
-import { links } from './links.js'
+import { FaArrowRight, FaStar, FaUserDoctor, FaLocationDot } from 'react-icons/fa6'
+import { primaryLinks, socialLinks, location } from './links.js'
+
+const isExternal = (url) => url.startsWith('http')
+const linkProps = (url) => ({
+  href: url,
+  ...(isExternal(url) && { target: '_blank', rel: 'noopener noreferrer' }),
+})
+const delay = (ms) => ({ animationDelay: `${ms}ms` })
 
 function ToothMark({ className }) {
   return (
@@ -22,70 +29,190 @@ function ToothMark({ className }) {
   )
 }
 
-function LinkButton({ link, index }) {
-  const Icon = link.icon
-  const external = link.url.startsWith('http')
+function Sparkle({ className, style }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} style={style} aria-hidden="true">
+      <path
+        d="M12 0c.6 5.6 2.4 7.4 12 12-9.6 4.6-11.4 6.4-12 12-.6-5.6-2.4-7.4-12-12C9.6 7.4 11.4 5.6 12 0z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
 
+function Hero() {
+  return (
+    <header className="relative isolate overflow-hidden bg-gradient-to-br from-teal-600 via-cyan-700 to-sky-900 pb-24 text-white">
+      {/* dotted texture + glows */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:18px_18px]" />
+      <div className="absolute -top-24 -left-20 -z-10 size-72 rounded-full bg-teal-300/30 blur-3xl" />
+      <div className="absolute -right-24 top-10 -z-10 size-72 rounded-full bg-sky-400/30 blur-3xl" />
+
+      <Sparkle className="animate-twinkle absolute top-16 left-[14%] size-4 text-white/70" />
+      <Sparkle className="animate-twinkle absolute top-28 right-[16%] size-3 text-white/60" style={delay(700)} />
+      <Sparkle className="animate-twinkle absolute top-48 left-[22%] size-2.5 text-white/50" style={delay(1400)} />
+
+      <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-[max(3rem,env(safe-area-inset-top))] text-center">
+        <div className="animate-rise relative">
+          <div className="absolute inset-0 -m-3 rounded-full bg-white/15 blur-md" />
+          <div className="animate-float relative flex size-28 items-center justify-center rounded-full bg-white p-6 text-cyan-700 shadow-2xl shadow-sky-950/40 ring-8 ring-white/20">
+            <ToothMark className="size-full" />
+          </div>
+        </div>
+
+        <p className="animate-rise mt-6 text-xs font-semibold tracking-[0.25em] text-cyan-100/90 uppercase" style={delay(80)}>
+          Dental Clinic · Kathmandu
+        </p>
+        <h1 className="animate-rise mt-2 text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl" style={delay(120)}>
+          Smile Up Dental
+        </h1>
+        <p className="animate-rise mt-2 flex items-center gap-1.5 text-sm text-cyan-50/90" style={delay(160)}>
+          <FaLocationDot className="text-cyan-200" />
+          Ranibari, Samakhusi, Kathmandu
+        </p>
+
+        <div className="animate-rise mt-5 flex flex-wrap justify-center gap-2" style={delay(200)}>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">
+            <FaStar className="text-amber-300" /> Since 2017
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">
+            <FaUserDoctor className="text-cyan-200" /> NMC-registered dentists
+          </span>
+        </div>
+      </div>
+
+      {/* curved bottom edge */}
+      <svg
+        className="absolute inset-x-0 bottom-0 h-16 w-full text-slate-50"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 64c240 56 480 56 720 28S1200 8 1440 48v72H0z" fill="currentColor" />
+      </svg>
+    </header>
+  )
+}
+
+function PrimaryButton({ link, index }) {
+  const Icon = link.icon
   return (
     <a
-      href={link.url}
-      {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-      style={{ animationDelay: `${150 + index * 70}ms` }}
-      className={`animate-rise group flex w-full items-center gap-4 rounded-2xl p-3 pr-4 text-left shadow-sm ring-1 transition
-        hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99]
-        focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300
-        ${link.primary ? 'bg-white ring-cyan-200' : 'bg-white/80 ring-slate-200/70 backdrop-blur'}`}
+      {...linkProps(link.url)}
+      style={delay(260 + index * 80)}
+      className={`animate-rise group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl p-4 text-white shadow-xl transition
+        hover:-translate-y-1 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 ${link.className}`}
     >
-      <span
-        className={`flex size-12 shrink-0 items-center justify-center rounded-xl text-xl ${link.iconClass}`}
-      >
+      <span className="animate-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+      <span className="flex size-11 items-center justify-center rounded-2xl bg-white/20 text-2xl ring-1 ring-white/30">
         <Icon />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold text-slate-900">{link.label}</span>
-        <span className="block truncate text-sm text-slate-500">{link.hint}</span>
+      <span>
+        <span className="block text-lg leading-tight font-bold">{link.label}</span>
+        <span className="block text-[13px] text-white/85">{link.hint}</span>
       </span>
-      <FaChevronRight className="shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-cyan-600" />
+      <FaArrowRight className="absolute top-5 right-4 text-white/70 transition group-hover:translate-x-0.5 group-hover:text-white" />
     </a>
   )
 }
 
+function SocialTile({ link, index }) {
+  const Icon = link.icon
+  return (
+    <a
+      {...linkProps(link.url)}
+      style={delay(440 + index * 70)}
+      className="animate-rise group flex flex-col items-center gap-2.5 rounded-3xl bg-white px-2 py-4 text-center shadow-sm ring-1 ring-slate-200/80 transition
+        hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-900/10 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
+    >
+      <span
+        className={`flex size-12 items-center justify-center rounded-2xl text-xl text-white shadow-md transition group-hover:scale-110 ${link.iconClass}`}
+      >
+        <Icon />
+      </span>
+      <span className="w-full min-w-0">
+        <span className="block text-sm font-bold text-slate-900">{link.label}</span>
+        <span className="block truncate text-[11px] text-slate-500">{link.hint}</span>
+      </span>
+    </a>
+  )
+}
+
+function LocationCard() {
+  const Icon = location.icon
+  return (
+    <a
+      {...linkProps(location.url)}
+      style={delay(680)}
+      className="animate-rise group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 transition
+        hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-900/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
+    >
+      {/* map-grid texture */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 bg-[linear-gradient(rgba(14,116,144,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(14,116,144,0.08)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_left,black,transparent)]" />
+      <span className="relative flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-400 to-red-600 text-2xl text-white shadow-md shadow-red-600/30">
+        <Icon className="transition group-hover:-translate-y-0.5" />
+      </span>
+      <span className="relative min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold tracking-wider text-cyan-700 uppercase">{location.label}</span>
+        <span className="block font-bold text-slate-900">{location.address}</span>
+        <span className="block text-[13px] text-slate-500">{location.hint}</span>
+      </span>
+      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 transition group-hover:bg-cyan-600 group-hover:text-white">
+        <FaArrowRight className="text-sm" />
+      </span>
+    </a>
+  )
+}
+
+function SectionLabel({ children, style }) {
+  return (
+    <h2 className="animate-rise mb-3 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-slate-400 uppercase" style={style}>
+      {children}
+      <span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
+    </h2>
+  )
+}
+
 export default function App() {
-  const visible = links.filter((l) => l.url)
+  const primary = primaryLinks.filter((l) => l.url)
+  const social = socialLinks.filter((l) => l.url)
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-gradient-to-b from-cyan-50 via-white to-sky-50 font-sans text-slate-800">
-      {/* soft background blobs */}
-      <div className="pointer-events-none absolute -top-32 -left-24 size-80 rounded-full bg-cyan-200/50 blur-3xl" />
-      <div className="pointer-events-none absolute top-1/3 -right-32 size-96 rounded-full bg-sky-200/40 blur-3xl" />
+    <div className="flex min-h-dvh flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+      <Hero />
 
-      <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:max-w-lg">
-        <header className="animate-rise flex flex-col items-center text-center">
-          <div className="flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-cyan-600 to-sky-700 p-5 text-white shadow-lg shadow-cyan-700/25 ring-4 ring-white">
-            <ToothMark className="size-full" />
-          </div>
-          <h1 className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Smile Up Dental Clinic
-          </h1>
-          <p className="mt-1 text-sm font-medium text-cyan-700">
-            Ranibari, Samakhusi, Kathmandu
-          </p>
-          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-slate-600">
-            Caring for healthy, beautiful smiles since 2017 — with experienced, NMC-registered
-            dentists.
-          </p>
-        </header>
-
-        <nav aria-label="Contact and social links" className="mt-8 flex flex-col gap-3">
-          {visible.map((link, i) => (
-            <LinkButton key={link.label} link={link} index={i} />
+      <main className="relative z-10 mx-auto -mt-14 w-full max-w-md flex-1 px-5 sm:max-w-lg">
+        <section aria-label="Contact" className="grid grid-cols-2 gap-3">
+          {primary.map((link, i) => (
+            <PrimaryButton key={link.label} link={link} index={i} />
           ))}
-        </nav>
+        </section>
 
-        <footer className="mt-auto pt-10 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Smile Up Dental Clinic Pvt. Ltd.
-        </footer>
+        {social.length > 0 && (
+          <section aria-label="Follow us" className="mt-8">
+            <SectionLabel style={delay(400)}>Follow us</SectionLabel>
+            <div className={`grid gap-3 ${social.length >= 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+              {social.map((link, i) => (
+                <SocialTile key={link.label} link={link} index={i} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {location.url && (
+          <section aria-label="Location" className="mt-8">
+            <SectionLabel style={delay(640)}>Find us</SectionLabel>
+            <LocationCard />
+          </section>
+        )}
       </main>
+
+      <footer className="mx-auto mt-12 flex w-full max-w-md flex-col items-center gap-2 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">
+        <ToothMark className="size-6 text-cyan-600/40" />
+        <p className="text-xs text-slate-400">
+          © {new Date().getFullYear()} Smile Up Dental Clinic Pvt. Ltd.
+        </p>
+      </footer>
     </div>
   )
 }

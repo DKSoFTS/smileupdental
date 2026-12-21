@@ -7,50 +7,56 @@ import {
   FaLocationDot,
 } from 'react-icons/fa6'
 
-// Edit this list to add, remove or reorder links. Entries with an empty `url` are hidden.
-export const links = [
+// Edit these lists to add, remove or reorder links. Entries with an empty `url` are hidden.
+
+// Big filled buttons at the top.
+export const primaryLinks = [
   {
-    label: 'Chat on WhatsApp',
-    hint: 'Book an appointment',
+    label: 'WhatsApp',
+    hint: 'Book a visit',
     url: 'https://wa.me/message/TYNE7N4PZRQZJ1',
     icon: FaWhatsapp,
-    iconClass: 'bg-[#25D366] text-white',
-    primary: true,
+    className: 'bg-gradient-to-br from-[#2BE07A] to-[#16A34A] shadow-green-600/30',
   },
   {
     label: 'Call us',
-    hint: '+977 984-6057938',
+    hint: '984-6057938',
     url: 'tel:+9779846057938',
     icon: FaPhone,
-    iconClass: 'bg-cyan-600 text-white',
-    primary: true,
+    className: 'bg-gradient-to-br from-cyan-500 to-teal-700 shadow-teal-700/30',
   },
+]
+
+// Tiles under "Follow us".
+export const socialLinks = [
   {
     label: 'Facebook',
-    hint: 'Updates & offers',
+    hint: 'News & offers',
     url: 'https://www.facebook.com/share/1Co5dWBJwq/?mibextid=wwXIfr',
     icon: FaFacebookF,
-    iconClass: 'bg-[#1877F2] text-white',
+    iconClass: 'bg-[#1877F2]',
   },
   {
     label: 'Instagram',
-    hint: '@smile.updentalclinic',
+    hint: 'Smiles & stories',
     url: 'https://www.instagram.com/smile.updentalclinic',
     icon: FaInstagram,
-    iconClass: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white',
+    iconClass: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
   },
   {
     label: 'TikTok',
-    hint: '@smileupnepal',
+    hint: 'Short videos',
     url: 'https://www.tiktok.com/@smileupnepal',
     icon: FaTiktok,
-    iconClass: 'bg-black text-white',
-  },
-  {
-    label: 'Find us on Google',
-    hint: 'Directions & reviews',
-    url: 'https://share.google/CR1WqM7lkGxtxfVcv',
-    icon: FaLocationDot,
-    iconClass: 'bg-[#EA4335] text-white',
+    iconClass: 'bg-black',
   },
 ]
+
+// The "Visit us" card.
+export const location = {
+  label: 'Visit the clinic',
+  address: 'Ranibari, Samakhusi, Kathmandu',
+  hint: 'Directions & reviews',
+  url: 'https://share.google/CR1WqM7lkGxtxfVcv',
+  icon: FaLocationDot,
+}
