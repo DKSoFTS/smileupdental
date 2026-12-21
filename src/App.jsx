@@ -151,8 +151,8 @@ function LocationCard() {
     >
       {/* map-grid texture */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 bg-[linear-gradient(rgba(14,116,144,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(14,116,144,0.08)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_left,black,transparent)]" />
-      <span className="relative flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-400 to-red-600 text-2xl text-white shadow-md shadow-red-600/30">
-        <Icon className="transition group-hover:-translate-y-0.5" />
+      <span className="relative flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-200">
+        <Icon className="h-8 w-auto transition group-hover:-translate-y-0.5" />
       </span>
       <span className="relative min-w-0 flex-1">
         <span className="block text-[11px] font-semibold tracking-wider text-cyan-700 uppercase">{location.label}</span>
