@@ -33,25 +33,30 @@ export default function ShareCard({ style }) {
 
   return (
     <div
-      className="animate-rise flex flex-col items-center gap-5 rounded-3xl bg-white p-5 text-center shadow-sm ring-1 ring-slate-200/80 sm:flex-row sm:text-left"
+      className="animate-rise flex flex-col items-center gap-7 rounded-3xl bg-white p-5 text-center shadow-sm ring-1 ring-slate-200/80 sm:flex-row sm:text-left"
       style={style}
     >
       <a
-        href={`${base}qr-code.png`}
+        href={`${base}qr-code-color.png`}
         target="_blank"
         rel="noopener"
-        className="shrink-0 rounded-2xl bg-white p-2 shadow-md ring-1 ring-slate-200 transition hover:shadow-lg"
         aria-label="Open the full-size QR code"
+        className="group relative shrink-0 rounded-[1.75rem] bg-gradient-to-br from-teal-500 via-cyan-600 to-sky-800 p-[3px] shadow-lg shadow-cyan-900/20 transition hover:-translate-y-0.5 hover:shadow-xl"
       >
-        <img
-          src={`${base}qr-code-small.png`}
-          alt={`QR code for ${clinic.name}'s page`}
-          width="160"
-          height="160"
-          loading="lazy"
-          decoding="async"
-          className="size-40"
-        />
+        <span className="block rounded-[1.6rem] bg-white p-3">
+          <img
+            src={`${base}qr-code-small.png`}
+            alt={`QR code for ${clinic.name}'s page`}
+            width="160"
+            height="160"
+            loading="lazy"
+            decoding="async"
+            className="size-40"
+          />
+        </span>
+        <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-teal-600 to-cyan-700 px-3 py-1 text-[10px] font-bold tracking-[0.2em] whitespace-nowrap text-white uppercase shadow-md">
+          Scan me
+        </span>
       </a>
 
       <div className="w-full min-w-0">
@@ -76,7 +81,7 @@ export default function ShareCard({ style }) {
             {copied ? <FaCheck /> : <FaLink />} {copied ? 'Copied!' : 'Copy link'}
           </button>
           <a
-            href={`${base}qr-code.png`}
+            href={`${base}qr-code-color.png`}
             download="smile-up-dental-qr-code.png"
             className={`${buttonClass} bg-cyan-50 text-cyan-800 hover:bg-cyan-100`}
           >

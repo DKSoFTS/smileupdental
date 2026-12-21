@@ -14,7 +14,7 @@ The clinic's link page: the page people land on when they scan the clinic's QR c
   </a>
 </p>
 
-The QR code points to the short link, which redirects to the live site. The site's address must stay `dksofts.github.io/smileupdental/` (or the short link must be updated) so printed codes keep working.
+The QR code contains the short link `https://dpk.li/aRv1rQ`, which redirects to the live site. The site's address must stay `dksofts.github.io/smileupdental/` (or the short link must be updated) so printed codes keep working.
 
 The same QR code appears at the bottom of the page, under **Share us**. There, visitors can open their phone's share sheet, copy the link, or download the QR code.
 
@@ -50,8 +50,9 @@ To try it on a phone, run `npx vite --host` and open the "Network" address it pr
 ```
 index.html              Page shell: title, meta tags, link previews
 public/                 Copied as-is into the build
-  qr-code.png           Full-size QR code (linked from print materials; keep this path)
-  qr-code-small.png     Smaller copy shown on the page
+  qr-code.png           Full-size black QR code for printing (linked from print materials; keep this path)
+  qr-code-color.png     QR code in the site's colours (1200 px), offered by the page's download button
+  qr-code-small.png     Small coloured copy shown on the page
   og-image.jpg          Preview image for links shared on WhatsApp, Facebook, etc.
   apple-touch-icon.png  iPhone home-screen icon
   favicon.svg           Browser tab icon
