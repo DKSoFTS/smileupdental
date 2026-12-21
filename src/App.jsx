@@ -1,6 +1,7 @@
 import { FaArrowRight, FaStar, FaUserDoctor, FaLocationDot } from 'react-icons/fa6'
 import { primaryLinks, socialLinks, location } from './links.js'
 import LatestPosts from './LatestPosts.jsx'
+import ShareCard from './ShareCard.jsx'
 
 const isExternal = (url) => url.startsWith('http')
 const linkProps = (url) => ({
@@ -225,6 +226,11 @@ export default function App() {
               they deserve.
             </p>
           </div>
+        </section>
+
+        <section aria-labelledby="share-heading" className="mt-8">
+          <SectionLabel id="share-heading">Share us</SectionLabel>
+          <ShareCard />
         </section>
       </main>
 
