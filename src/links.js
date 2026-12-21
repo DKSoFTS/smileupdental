@@ -57,6 +57,6 @@ export const location = {
   label: 'Visit the clinic',
   address: 'Ranibari, Samakhusi, Kathmandu',
   hint: 'Directions & reviews',
-  url: 'https://share.google/CR1WqM7lkGxtxfVcv',
+  url: 'https://www.google.com/maps/place/Smile+Up+Dental+Clinic/@27.7299845,85.3150995,17z/data=!3m1!4b1!4m6!3m5!1s0x39eb199bf884dbd7:0x19a3ed14f4aaa1e6!8m2!3d27.7299845!4d85.3176744!16s%2Fg%2F11hzx3dhhl',
   icon: FaLocationDot,
 }
