@@ -88,7 +88,7 @@ function Hero() {
       <Sparkle className="animate-twinkle absolute top-48 left-[22%] size-2.5 text-sky-300" style={delay(1400)} />
 
       <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-[max(1.75rem,env(safe-area-inset-top))] text-center">
-        <p className="animate-rise mt-3 text-xs font-semibold tracking-[0.25em] text-sky-800/70 uppercase dark:text-sky-200/70">
+        <p className="animate-rise text-xs font-semibold tracking-[0.25em] text-sky-800/70 uppercase dark:text-sky-200/70">
           Dentist · Kathmandu, Nepal
         </p>
         <Wordmark style={delay(80)} />
