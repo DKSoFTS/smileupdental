@@ -8,7 +8,7 @@ import { embeds, location } from './links.js'
 function Spinner() {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      <span className="size-8 animate-spin rounded-full border-[3px] border-sky-100 border-t-sky-600" />
+      <span className="size-8 animate-spin rounded-full border-[3px] border-sky-100 border-t-sky-600 dark:border-sky-900 dark:border-t-sky-400" />
     </div>
   )
 }
@@ -78,7 +78,7 @@ function MapPanel({ query }) {
   const src = `https://maps.google.com/maps?${new URLSearchParams({ q: query, z: '17', output: 'embed' })}`
   return (
     <div>
-      <div className="relative h-80 overflow-hidden rounded-2xl bg-slate-100">
+      <div className="relative h-80 overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
         {!loaded && <Spinner />}
         <iframe
           title="Smile Up Dental on Google Maps"
@@ -92,7 +92,7 @@ function MapPanel({ query }) {
         href={location.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-sky-50 py-3 text-sm font-semibold text-sky-800 transition hover:bg-sky-100"
+        className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-sky-50 py-3 text-sm font-semibold text-sky-800 transition hover:bg-sky-100 dark:bg-sky-950 dark:text-sky-200 dark:hover:bg-sky-900"
       >
         Open in Google Maps <FaArrowUpRightFromSquare className="text-xs" />
       </a>
@@ -106,7 +106,7 @@ const tabs = [
     label: 'TikTok',
     source: 'TikTok',
     icon: FaTiktok,
-    active: 'bg-black text-white',
+    active: 'bg-black text-white dark:ring-1 dark:ring-slate-600',
     render: () => <TikTokPanel username={embeds.tiktokUsername} />,
   },
   embeds.facebookPageUrl && {
@@ -140,7 +140,7 @@ export default function LatestPosts({ style }) {
 
   return (
     <div className="animate-rise" style={style}>
-      <div role="tablist" aria-label="Latest posts" className="grid gap-2 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-sky-100" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <div role="tablist" aria-label="Latest posts" className="grid gap-2 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-sky-100 dark:bg-slate-900 dark:ring-slate-800" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab) => {
           const Icon = tab.icon
           const selected = current === tab.id
@@ -153,7 +153,7 @@ export default function LatestPosts({ style }) {
               aria-controls={`panel-${tab.id}`}
               onClick={() => open(tab.id)}
               className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300
-                ${selected ? `${tab.active} shadow-md` : 'text-slate-600 hover:bg-slate-100'}`}
+                ${selected ? `${tab.active} shadow-md` : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}
             >
               <Icon /> {tab.label}
             </button>
@@ -165,13 +165,13 @@ export default function LatestPosts({ style }) {
         <button
           type="button"
           onClick={() => open(tabs[0].id)}
-          className="mt-3 flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-dashed border-sky-200 bg-white/60 px-6 py-8 text-center transition hover:border-sky-400 hover:bg-white"
+          className="mt-3 flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-dashed border-sky-200 bg-white/60 px-6 py-8 text-center transition hover:border-sky-400 hover:bg-white dark:border-sky-800 dark:bg-slate-900/60 dark:hover:border-sky-600 dark:hover:bg-slate-900"
         >
-          <span className="flex size-12 items-center justify-center rounded-full bg-sky-50 text-xl text-sky-600">
+          <span className="flex size-12 items-center justify-center rounded-full bg-sky-50 text-xl text-sky-600 dark:bg-sky-950 dark:text-sky-400">
             <FaHandPointer />
           </span>
-          <span className="font-bold text-slate-800">Tap to see our latest posts</span>
-          <span className="text-xs text-slate-500">Loads from {tabs.map((t) => t.source).join(' and ')} when tapped.</span>
+          <span className="font-bold text-slate-800 dark:text-slate-100">Tap to see our latest posts</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">Loads from {tabs.map((t) => t.source).join(' and ')} when tapped.</span>
         </button>
       )}
 
@@ -182,7 +182,7 @@ export default function LatestPosts({ style }) {
             id={`panel-${tab.id}`}
             role="tabpanel"
             hidden={current !== tab.id}
-            className="mt-3 overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-sky-100"
+            className="mt-3 overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-sky-100 dark:bg-slate-900 dark:ring-slate-800"
           >
             {tab.render()}
           </div>

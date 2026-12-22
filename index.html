@@ -10,7 +10,24 @@
     />
     <link rel="canonical" href="https://dksofts.github.io/smileupdental/" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#6fcbf6" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#6fcbf6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b4f74" />
+    <script>
+      // Apply the saved theme (or the device setting) before the page paints. See src/ThemeToggle.jsx.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.toggle('dark', dark)
+          if (saved) {
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+              m.content = dark ? '#0b4f74' : '#6fcbf6'
+            })
+          }
+        } catch (e) {}
+      })()
+    </script>
 
     <!-- Local search -->
     <meta name="geo.region" content="NP-P3" />

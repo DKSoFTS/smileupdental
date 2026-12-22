@@ -5,6 +5,9 @@
 @import '@fontsource/rubik/latin-800-italic.css';
 @import 'tailwindcss';
 
+/* Dark mode is a class on <html>, set by the script in index.html and the toggle button (src/ThemeToggle.jsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-brand: 'Audiowide', ui-sans-serif, sans-serif;
@@ -41,6 +44,16 @@
 html {
   -webkit-tap-highlight-color: transparent;
   background: #f8fafc;
+  color-scheme: light;
+}
+
+/* In dark mode the logo colours get lighter shades so they stay readable. */
+html.dark {
+  --color-brand-pink: #ec4f95;
+  --color-brand-blue: #38bdf8;
+  --color-brand-red: #f87171;
+  background: #020617;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

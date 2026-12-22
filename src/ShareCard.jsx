@@ -33,7 +33,7 @@ export default function ShareCard({ style }) {
 
   return (
     <div
-      className="animate-rise flex flex-col items-center gap-7 rounded-3xl bg-white p-5 text-center shadow-sm ring-1 ring-sky-100 sm:flex-row sm:text-left"
+      className="animate-rise flex flex-col items-center gap-7 rounded-3xl bg-white p-5 text-center shadow-sm ring-1 ring-sky-100 sm:flex-row dark:bg-slate-900 dark:ring-slate-800 sm:text-left"
       style={style}
     >
       <a
@@ -54,17 +54,17 @@ export default function ShareCard({ style }) {
             className="size-40"
           />
         </span>
-        <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-pink px-3 py-1 text-[10px] font-bold tracking-[0.2em] whitespace-nowrap text-white uppercase shadow-md">
+        <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-pink px-3 py-1 dark:bg-[#c80e62] text-[10px] font-bold tracking-[0.2em] whitespace-nowrap text-white uppercase shadow-md">
           Scan me
         </span>
       </a>
 
       <div className="w-full min-w-0">
-        <p className="font-bold text-slate-900">Scan or share this page</p>
-        <p className="mt-1 text-sm text-slate-500">Show the code or send the link to a friend.</p>
+        <p className="font-bold text-slate-900 dark:text-slate-100">Scan or share this page</p>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Show the code or send the link to a friend.</p>
         <a
           href={SITE_URL}
-          className="mt-2 block truncate text-sm font-semibold text-sky-700 underline-offset-2 hover:underline"
+          className="mt-2 block truncate text-sm font-semibold text-sky-700 underline-offset-2 dark:text-sky-400 hover:underline"
         >
           {displayUrl}
         </a>
@@ -77,13 +77,13 @@ export default function ShareCard({ style }) {
           >
             <FaShareNodes /> Share
           </button>
-          <button type="button" onClick={copy} className={`${buttonClass} bg-sky-50 text-sky-800 hover:bg-sky-100`} aria-live="polite">
+          <button type="button" onClick={copy} className={`${buttonClass} bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950 dark:text-sky-200 dark:hover:bg-sky-900`} aria-live="polite">
             {copied ? <FaCheck /> : <FaLink />} {copied ? 'Copied!' : 'Copy link'}
           </button>
           <a
             href={`${base}qr-code-color.png`}
             download="smile-up-dental-qr-code.png"
-            className={`${buttonClass} bg-sky-50 text-sky-800 hover:bg-sky-100`}
+            className={`${buttonClass} bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950 dark:text-sky-200 dark:hover:bg-sky-900`}
           >
             <FaDownload /> QR code
           </a>
