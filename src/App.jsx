@@ -101,7 +101,7 @@ function Hero() {
         <Wordmark style={delay(120)} />
         <p className="animate-rise mt-3 flex items-center gap-1.5 text-sm text-slate-600" style={delay(160)}>
           <FaLocationDot className="text-brand-pink" />
-          Ranibari Chowk, Samakhusi, Kathmandu
+          Ranibarichowk, Samakhusi, Kathmandu
         </p>
         <a
           href="mailto:smileupnepal@gmail.com"
@@ -247,7 +247,7 @@ export default function App() {
           <div className="rounded-3xl bg-white p-5 text-[15px] leading-relaxed text-slate-600 shadow-sm ring-1 ring-slate-200/80">
             <p>
               <strong className="font-semibold text-slate-800">Smile Up Dental Clinic</strong> is a dental clinic in
-              Ranibari Chowk, Samakhusi, Kathmandu, caring for patients since 2017. We offer exceptional dental treatment from
+              Ranibarichowk, Samakhusi, Kathmandu, caring for patients since 2017. We offer exceptional dental treatment from
               highly experienced, NMC-registered dentists.
             </p>
             <p className="mt-3">
@@ -268,7 +268,7 @@ export default function App() {
         <address className="text-xs leading-relaxed text-slate-500 not-italic">
           Smile Up Dental Clinic Pvt. Ltd.
           <br />
-          Ranibari Chowk, Samakhusi, Kathmandu, Nepal
+          Ranibarichowk, Samakhusi, Kathmandu, Nepal
           <br />
           <a href="tel:+9779846057938" className="underline-offset-2 hover:underline">
             +977 984-6057938

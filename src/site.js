@@ -7,12 +7,12 @@ export const clinic = {
   name: 'Smile Up Dental Clinic',
   legalName: 'Smile Up Dental Clinic Pvt. Ltd.',
   description:
-    'Dental clinic in Ranibari Chowk, Samakhusi, Kathmandu, Nepal, with experienced NMC-registered dentists. Established in 2017.',
+    'Dental clinic in Ranibarichowk, Samakhusi, Kathmandu, Nepal, with experienced NMC-registered dentists. Established in 2017.',
   telephone: '+977-9846057938',
   email: 'smileupnepal@gmail.com',
   foundingDate: '2017',
   address: {
-    streetAddress: 'Ranibari Chowk, Samakhusi',
+    streetAddress: 'Ranibarichowk, Samakhusi',
     addressLocality: 'Kathmandu',
     addressRegion: 'Bagmati Province',
     addressCountry: 'NP',

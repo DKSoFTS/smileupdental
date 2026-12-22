@@ -1,4 +1,4 @@
-# Smile Up Dental Clinic: Ranibari Chowk, Samakhusi, Kathmandu, Nepal
+# Smile Up Dental Clinic: Ranibarichowk, Samakhusi, Kathmandu, Nepal
 
 The clinic's link page: the page people land on when they scan the clinic's QR code. It has one-tap buttons for WhatsApp and phone, links to Facebook, Instagram and TikTok, the clinic's Google Maps location, and the latest TikTok videos.
 
