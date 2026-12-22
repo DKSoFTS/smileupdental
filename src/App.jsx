@@ -132,14 +132,14 @@ function PrimaryButton({ link, index }) {
       {...linkProps(link.url)}
       style={delay(260 + index * 80)}
       className={`animate-rise group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl p-4 text-white shadow-xl transition
-        hover:-translate-y-1 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300 ${link.className}`}
+        hover:-translate-y-1 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${link.className}`}
     >
       <span className="animate-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
       <span className="flex size-11 items-center justify-center rounded-2xl bg-white/20 text-2xl ring-1 ring-white/30">
         <Icon />
       </span>
       <span>
-        <span className="block text-lg leading-tight font-bold">{link.label}</span>
+        <span className="block font-brand text-lg leading-tight">{link.label}</span>
         <span className="block text-[13px] text-white/85">{link.hint}</span>
       </span>
       <FaArrowRight className="absolute top-5 right-4 text-white/70 transition group-hover:translate-x-0.5 group-hover:text-white" />
@@ -153,8 +153,8 @@ function SocialTile({ link, index }) {
     <a
       {...linkProps(link.url)}
       style={delay(560 + index * 70)}
-      className="animate-rise group flex flex-col items-center gap-2.5 rounded-3xl bg-white px-2 py-4 text-center shadow-sm ring-1 ring-slate-200/80 transition
-        hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-900/10 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
+      className="animate-rise group flex flex-col items-center gap-2.5 rounded-3xl bg-white px-2 py-4 text-center shadow-sm ring-1 ring-sky-100 transition
+        hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-900/10 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
     >
       <span
         className={`flex size-12 items-center justify-center rounded-2xl text-xl text-white shadow-md transition group-hover:scale-110 ${link.iconClass}`}
@@ -175,20 +175,20 @@ function LocationCard() {
     <a
       {...linkProps(location.url)}
       style={delay(440)}
-      className="animate-rise group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 transition
-        hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-900/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
+      className="animate-rise group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-sky-100 transition
+        hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-900/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
     >
       {/* map-grid texture */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 bg-[linear-gradient(rgba(14,116,144,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(14,116,144,0.08)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_left,black,transparent)]" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 bg-[linear-gradient(rgba(2,132,199,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(2,132,199,0.08)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_left,black,transparent)]" />
       <span className="relative flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-md shadow-slate-900/10 ring-1 ring-slate-200">
         <Icon className="h-8 w-auto transition group-hover:-translate-y-0.5" />
       </span>
       <span className="relative min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold tracking-wider text-cyan-700 uppercase">{location.label}</span>
+        <span className="block text-[11px] font-semibold tracking-wider text-brand-pink uppercase">{location.label}</span>
         <span className="block font-bold text-slate-900">{location.address}</span>
         <span className="block text-[13px] text-slate-500">{location.hint}</span>
       </span>
-      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 transition group-hover:bg-cyan-600 group-hover:text-white">
+      <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-brand-blue transition group-hover:bg-brand-blue group-hover:text-white">
         <FaArrowRight className="text-sm" />
       </span>
     </a>
@@ -197,9 +197,9 @@ function LocationCard() {
 
 function SectionLabel({ children, style, id }) {
   return (
-    <h2 id={id} className="animate-rise mb-3 flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-slate-400 uppercase" style={style}>
+    <h2 id={id} className="animate-rise mb-3 flex items-center gap-3 font-brand-serif text-sm tracking-[0.12em] text-brand-blue uppercase" style={style}>
       {children}
-      <span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
+      <span className="h-px flex-1 bg-gradient-to-r from-sky-200 to-transparent" />
     </h2>
   )
 }
@@ -264,7 +264,7 @@ export default function App() {
       </main>
 
       <footer className="mx-auto mt-12 flex w-full max-w-md flex-col items-center gap-2 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">
-        <ToothMark className="size-6 text-cyan-600/40" />
+        <ToothMark className="size-6 text-brand-blue/40" />
         <address className="text-xs leading-relaxed text-slate-500 not-italic">
           Smile Up Dental Clinic Pvt. Ltd.
           <br />

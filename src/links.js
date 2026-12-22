@@ -23,7 +23,7 @@ export const primaryLinks = [
     hint: '984-6057938',
     url: 'tel:+9779846057938',
     icon: FaPhone,
-    className: 'bg-gradient-to-br from-cyan-500 to-teal-700 shadow-teal-700/30',
+    className: 'bg-gradient-to-br from-brand-blue to-sky-700 shadow-sky-700/30',
   },
 ]
 

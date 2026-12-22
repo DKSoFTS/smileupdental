@@ -8,7 +8,7 @@ import { embeds, location } from './links.js'
 function Spinner() {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      <span className="size-8 animate-spin rounded-full border-[3px] border-cyan-100 border-t-cyan-600" />
+      <span className="size-8 animate-spin rounded-full border-[3px] border-sky-100 border-t-sky-600" />
     </div>
   )
 }
@@ -92,7 +92,7 @@ function MapPanel({ query }) {
         href={location.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-cyan-50 py-3 text-sm font-semibold text-cyan-800 transition hover:bg-cyan-100"
+        className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-sky-50 py-3 text-sm font-semibold text-sky-800 transition hover:bg-sky-100"
       >
         Open in Google Maps <FaArrowUpRightFromSquare className="text-xs" />
       </a>
@@ -140,7 +140,7 @@ export default function LatestPosts({ style }) {
 
   return (
     <div className="animate-rise" style={style}>
-      <div role="tablist" aria-label="Latest posts" className="grid gap-2 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200/80" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <div role="tablist" aria-label="Latest posts" className="grid gap-2 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-sky-100" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((tab) => {
           const Icon = tab.icon
           const selected = current === tab.id
@@ -152,7 +152,7 @@ export default function LatestPosts({ style }) {
               aria-selected={selected}
               aria-controls={`panel-${tab.id}`}
               onClick={() => open(tab.id)}
-              className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300
+              className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300
                 ${selected ? `${tab.active} shadow-md` : 'text-slate-600 hover:bg-slate-100'}`}
             >
               <Icon /> {tab.label}
@@ -165,9 +165,9 @@ export default function LatestPosts({ style }) {
         <button
           type="button"
           onClick={() => open(tabs[0].id)}
-          className="mt-3 flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-dashed border-cyan-200 bg-white/60 px-6 py-8 text-center transition hover:border-cyan-400 hover:bg-white"
+          className="mt-3 flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-dashed border-sky-200 bg-white/60 px-6 py-8 text-center transition hover:border-sky-400 hover:bg-white"
         >
-          <span className="flex size-12 items-center justify-center rounded-full bg-cyan-50 text-xl text-cyan-600">
+          <span className="flex size-12 items-center justify-center rounded-full bg-sky-50 text-xl text-sky-600">
             <FaHandPointer />
           </span>
           <span className="font-bold text-slate-800">Tap to see our latest posts</span>
@@ -182,7 +182,7 @@ export default function LatestPosts({ style }) {
             id={`panel-${tab.id}`}
             role="tabpanel"
             hidden={current !== tab.id}
-            className="mt-3 overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-slate-200/80"
+            className="mt-3 overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-sky-100"
           >
             {tab.render()}
           </div>
