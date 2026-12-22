@@ -7,4 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/smileupdental/',
   plugins: [react(), tailwindcss()],
+  // Listen on the local network too, so a phone on the same Wi-Fi can open the dev and preview servers.
+  server: { host: true },
+  preview: { host: true },
 })
