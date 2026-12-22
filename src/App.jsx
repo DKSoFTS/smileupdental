@@ -123,7 +123,7 @@ function SocialTile({ link, index }) {
   return (
     <a
       {...linkProps(link.url)}
-      style={delay(440 + index * 70)}
+      style={delay(560 + index * 70)}
       className="animate-rise group flex flex-col items-center gap-2.5 rounded-3xl bg-white px-2 py-4 text-center shadow-sm ring-1 ring-slate-200/80 transition
         hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-900/10 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
     >
@@ -145,7 +145,7 @@ function LocationCard() {
   return (
     <a
       {...linkProps(location.url)}
-      style={delay(680)}
+      style={delay(440)}
       className="animate-rise group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 transition
         hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-900/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300"
     >
@@ -190,21 +190,21 @@ export default function App() {
           ))}
         </section>
 
+        {location.url && (
+          <section aria-label="Find us and review us" className="mt-8">
+            <SectionLabel style={delay(400)}>Find us &amp; review us</SectionLabel>
+            <LocationCard />
+          </section>
+        )}
+
         {social.length > 0 && (
           <section aria-label="Follow us" className="mt-8">
-            <SectionLabel style={delay(400)}>Follow us</SectionLabel>
+            <SectionLabel style={delay(520)}>Follow us</SectionLabel>
             <div className={`grid gap-3 ${social.length >= 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
               {social.map((link, i) => (
                 <SocialTile key={link.label} link={link} index={i} />
               ))}
             </div>
-          </section>
-        )}
-
-        {location.url && (
-          <section aria-label="Location" className="mt-8">
-            <SectionLabel style={delay(640)}>Find us</SectionLabel>
-            <LocationCard />
           </section>
         )}
 
