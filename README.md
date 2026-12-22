@@ -2,7 +2,7 @@
 
 The clinic's link page: the page people land on when they scan the clinic's QR code. It has one-tap buttons for WhatsApp and phone, the clinic's email, links to Facebook, Instagram and TikTok, the clinic's Google Maps location, and the latest TikTok videos.
 
-The header follows the clinic's printed logo: the cartoon tooth, "SMILE UP" with a toothbrush for the U, "DENTAL CLINIC" and the tagline "... your smile, our concern", on a sky-blue background. The page has a light and a dark mode.
+The header follows the clinic's printed logo: "SMILE UP" with a toothbrush for the U, "DENTAL CLINIC", the tagline "... your smile, our concern" and the cartoon tooth below it, on a sky-blue background. The page has a light and a dark mode.
 
 | | |
 |---|---|

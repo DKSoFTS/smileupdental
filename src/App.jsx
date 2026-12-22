@@ -88,7 +88,11 @@ function Hero() {
       <Sparkle className="animate-twinkle absolute top-48 left-[22%] size-2.5 text-sky-300" style={delay(1400)} />
 
       <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-[max(1.75rem,env(safe-area-inset-top))] text-center">
-        <div className="animate-rise">
+        <p className="animate-rise mt-3 text-xs font-semibold tracking-[0.25em] text-sky-800/70 uppercase dark:text-sky-200/70">
+          Dentist · Kathmandu, Nepal
+        </p>
+        <Wordmark style={delay(80)} />
+        <div className="animate-rise mt-5" style={delay(120)}>
           <img
             src={`${import.meta.env.BASE_URL}logo-tooth.png`}
             alt=""
@@ -97,12 +101,7 @@ function Hero() {
             className="animate-float h-28 w-auto drop-shadow-[0_10px_14px_rgba(12,74,110,0.18)]"
           />
         </div>
-
-        <p className="animate-rise mt-3 text-xs font-semibold tracking-[0.25em] text-sky-800/70 uppercase dark:text-sky-200/70" style={delay(80)}>
-          Dentist · Kathmandu, Nepal
-        </p>
-        <Wordmark style={delay(120)} />
-        <p className="animate-rise mt-3 flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300" style={delay(160)}>
+        <p className="animate-rise mt-4 flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300" style={delay(160)}>
           <FaLocationDot className="text-brand-pink" />
           Ranibarichowk, Samakhusi, Kathmandu
         </p>
