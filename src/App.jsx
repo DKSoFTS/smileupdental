@@ -58,7 +58,7 @@ function Wordmark({ style }) {
             alt=""
             width="217"
             height="225"
-            className="relative top-[0.05em] -mr-[0.06em] -ml-[0.04em] inline-block h-[1.15em] w-auto align-baseline"
+            className="relative top-[0.05em] mr-[0.06em] ml-[0.08em] inline-block h-[1.15em] w-auto align-baseline"
           />
           <span className="sr-only">U</span>p
         </span>
