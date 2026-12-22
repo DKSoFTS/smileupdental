@@ -101,11 +101,10 @@ The fonts are close matches to the printed logo, not the original typefaces. The
 
 ## Dark mode
 
-The page starts in the visitor's device setting (light or dark). The sun/moon button at the top right switches modes, and the choice is saved in the browser (`localStorage`, key `theme`) for later visits.
+The page always opens in light mode, whatever the visitor's device setting. The sun/moon button at the top right switches to dark mode for the current visit only: nothing is saved in the browser, and reloading the page brings back light mode.
 
 - Dark mode is the `dark` class on `<html>`. Style it with Tailwind's `dark:` prefix, for example `bg-white dark:bg-slate-900`.
-- A small script in the `<head>` of `index.html` applies the saved choice before the page appears, so it never flashes the wrong colours. `src/ThemeToggle.jsx` holds the button. The browser-bar colours (`#6fcbf6` light, `#0b4f74` dark) appear in both files, so change them in both.
-- Visitors with JavaScript turned off always see light mode.
+- `src/ThemeToggle.jsx` holds the button. The browser-bar colours (`#6fcbf6` light, `#0b4f74` dark) appear there and in `index.html`, so change them in both.
 
 ## Deployment
 
