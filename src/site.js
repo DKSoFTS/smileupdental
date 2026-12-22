@@ -7,11 +7,12 @@ export const clinic = {
   name: 'Smile Up Dental Clinic',
   legalName: 'Smile Up Dental Clinic Pvt. Ltd.',
   description:
-    'Dental clinic in Ranibari, Samakhusi, Kathmandu, Nepal, with experienced NMC-registered dentists. Established in 2017.',
+    'Dental clinic in Ranibari Chowk, Samakhusi, Kathmandu, Nepal, with experienced NMC-registered dentists. Established in 2017.',
   telephone: '+977-9846057938',
+  email: 'smileupnepal@gmail.com',
   foundingDate: '2017',
   address: {
-    streetAddress: 'Ranibari, Samakhusi',
+    streetAddress: 'Ranibari Chowk, Samakhusi',
     addressLocality: 'Kathmandu',
     addressRegion: 'Bagmati Province',
     addressCountry: 'NP',
@@ -36,6 +37,7 @@ export function structuredData() {
     description: clinic.description,
     url: SITE_URL,
     telephone: clinic.telephone,
+    email: clinic.email,
     foundingDate: clinic.foundingDate,
     image: `${SITE_URL}og-image.jpg`,
     logo: `${SITE_URL}apple-touch-icon.png`,

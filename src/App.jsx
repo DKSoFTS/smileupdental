@@ -1,4 +1,4 @@
-import { FaArrowRight, FaStar, FaUserDoctor, FaLocationDot } from 'react-icons/fa6'
+import { FaArrowRight, FaStar, FaUserDoctor, FaLocationDot, FaEnvelope } from 'react-icons/fa6'
 import { primaryLinks, socialLinks, location } from './links.js'
 import LatestPosts from './LatestPosts.jsx'
 import ShareCard from './ShareCard.jsx'
@@ -42,56 +42,85 @@ function Sparkle({ className, style }) {
   )
 }
 
-function Hero() {
+// The clinic's printed logo lettering (public/image.png): pink "SMILE UP" with a toothbrush for the U,
+// blue serif "DENTAL CLINIC" and a red italic tagline. The text stays real text for search engines and screen readers.
+function Wordmark({ style }) {
   return (
-    <header className="relative isolate overflow-hidden bg-gradient-to-br from-teal-600 via-cyan-700 to-sky-900 pb-24 text-white">
-      {/* dotted texture + glows */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:18px_18px]" />
-      <div className="absolute -top-24 -left-20 -z-10 size-72 rounded-full bg-teal-300/30 blur-3xl" />
-      <div className="absolute -right-24 top-10 -z-10 size-72 rounded-full bg-sky-400/30 blur-3xl" />
+    <div
+      className="animate-rise mt-2 w-full text-center text-[clamp(34px,12vw,52px)]"
+      style={style}
+    >
+      <h1 className="uppercase">
+        <span className="block font-brand leading-[1.1] tracking-[0.02em] text-brand-pink [-webkit-text-stroke:0.025em_currentColor]">
+          Smile{' '}
+          <img
+            src={`${import.meta.env.BASE_URL}logo-brush-u.png`}
+            alt=""
+            width="217"
+            height="225"
+            className="relative top-[0.05em] -mr-[0.06em] -ml-[0.04em] inline-block h-[1.15em] w-auto align-baseline"
+          />
+          <span className="sr-only">U</span>p
+        </span>
+        <span className="sr-only"> </span>
+        <span className="mt-[0.05em] block font-brand-serif text-[0.64em] leading-none tracking-[0.03em] text-brand-blue">
+          Dental Clinic
+        </span>
+      </h1>
+      <p className="mt-[0.3em] font-tagline text-[0.36em] font-extrabold text-brand-red italic">
+        ... your smile, our concern
+      </p>
+    </div>
+  )
+}
 
-      <Sparkle className="animate-twinkle absolute top-16 left-[14%] size-4 text-white/70" />
-      <Sparkle className="animate-twinkle absolute top-28 right-[16%] size-3 text-white/60" style={delay(700)} />
-      <Sparkle className="animate-twinkle absolute top-48 left-[22%] size-2.5 text-white/50" style={delay(1400)} />
+function Hero() {
+  // Light sky-blue backdrop, like the clinic's printed logo (public/image.png).
+  return (
+    <header className="relative isolate overflow-hidden bg-gradient-to-b from-[#9adbf9] via-[#e2f6fd] to-slate-50 pb-20 text-slate-700">
+      <div className="absolute -top-20 left-1/2 -z-10 size-80 -translate-x-1/2 rounded-full bg-white/50 blur-3xl" />
 
-      <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-[max(3rem,env(safe-area-inset-top))] text-center">
-        <div className="animate-rise relative">
-          <div className="absolute inset-0 -m-3 rounded-full bg-white/15 blur-md" />
-          <div className="animate-float relative flex size-28 items-center justify-center rounded-full bg-white p-4 shadow-2xl shadow-sky-950/40 ring-8 ring-white/20">
-            <img src={`${import.meta.env.BASE_URL}logo-tooth.png`} alt="" width="280" height="320" className="h-full w-auto object-contain" />
-          </div>
+      <Sparkle className="animate-twinkle absolute top-16 left-[14%] size-4 text-white" />
+      <Sparkle className="animate-twinkle absolute top-28 right-[16%] size-3 text-white" style={delay(700)} />
+      <Sparkle className="animate-twinkle absolute top-48 left-[22%] size-2.5 text-sky-300" style={delay(1400)} />
+
+      <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-[max(1.75rem,env(safe-area-inset-top))] text-center">
+        <div className="animate-rise">
+          <img
+            src={`${import.meta.env.BASE_URL}logo-tooth.png`}
+            alt=""
+            width="280"
+            height="320"
+            className="animate-float h-28 w-auto drop-shadow-[0_10px_14px_rgba(12,74,110,0.18)]"
+          />
         </div>
 
-        <p className="animate-rise mt-6 text-xs font-semibold tracking-[0.25em] text-cyan-100/90 uppercase" style={delay(80)}>
+        <p className="animate-rise mt-3 text-xs font-semibold tracking-[0.25em] text-sky-800/70 uppercase" style={delay(80)}>
           Dentist · Kathmandu, Nepal
         </p>
-        <h1 className="animate-rise mt-2 text-[1.75rem] leading-tight font-extrabold tracking-tight text-balance sm:text-4xl" style={delay(120)}>
-          Smile Up Dental Clinic
-        </h1>
-        <p className="animate-rise mt-2 flex items-center gap-1.5 text-sm text-cyan-50/90" style={delay(160)}>
-          <FaLocationDot className="text-cyan-200" />
-          Ranibari, Samakhusi, Kathmandu
+        <Wordmark style={delay(120)} />
+        <p className="animate-rise mt-3 flex items-center gap-1.5 text-sm text-slate-600" style={delay(160)}>
+          <FaLocationDot className="text-brand-pink" />
+          Ranibari Chowk, Samakhusi, Kathmandu
         </p>
+        <a
+          href="mailto:smileupnepal@gmail.com"
+          className="animate-rise mt-1 flex items-center gap-1.5 text-sm text-slate-600 underline-offset-2 hover:text-sky-700 hover:underline"
+          style={delay(180)}
+        >
+          <FaEnvelope className="text-brand-pink" />
+          smileupnepal@gmail.com
+        </a>
 
-        <div className="animate-rise mt-5 flex flex-wrap justify-center gap-2" style={delay(200)}>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">
-            <FaStar className="text-amber-300" /> Since 2017
+        <div className="animate-rise mt-3 flex flex-wrap justify-center gap-2" style={delay(200)}>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-sky-200">
+            <FaStar className="text-amber-400" /> Since 2017
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">
-            <FaUserDoctor className="text-cyan-200" /> NMC-registered dentists
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-sky-200">
+            <FaUserDoctor className="text-sky-600" /> NMC-registered dentists
           </span>
         </div>
       </div>
-
-      {/* curved bottom edge */}
-      <svg
-        className="absolute inset-x-0 bottom-0 h-16 w-full text-slate-50"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path d="M0 64c240 56 480 56 720 28S1200 8 1440 48v72H0z" fill="currentColor" />
-      </svg>
     </header>
   )
 }
@@ -191,8 +220,8 @@ export default function App() {
         </section>
 
         {location.url && (
-          <section aria-label="Find us and review us" className="mt-8">
-            <SectionLabel style={delay(400)}>Find us &amp; review us</SectionLabel>
+          <section aria-label="Find and review us" className="mt-8">
+            <SectionLabel style={delay(400)}>Find &amp; review us</SectionLabel>
             <LocationCard />
           </section>
         )}
@@ -218,7 +247,7 @@ export default function App() {
           <div className="rounded-3xl bg-white p-5 text-[15px] leading-relaxed text-slate-600 shadow-sm ring-1 ring-slate-200/80">
             <p>
               <strong className="font-semibold text-slate-800">Smile Up Dental Clinic</strong> is a dental clinic in
-              Ranibari, Samakhusi, Kathmandu, caring for patients since 2017. We offer exceptional dental treatment from
+              Ranibari Chowk, Samakhusi, Kathmandu, caring for patients since 2017. We offer exceptional dental treatment from
               highly experienced, NMC-registered dentists.
             </p>
             <p className="mt-3">
@@ -239,10 +268,14 @@ export default function App() {
         <address className="text-xs leading-relaxed text-slate-500 not-italic">
           Smile Up Dental Clinic Pvt. Ltd.
           <br />
-          Ranibari, Samakhusi, Kathmandu, Nepal
+          Ranibari Chowk, Samakhusi, Kathmandu, Nepal
           <br />
           <a href="tel:+9779846057938" className="underline-offset-2 hover:underline">
             +977 984-6057938
+          </a>
+          <br />
+          <a href="mailto:smileupnepal@gmail.com" className="underline-offset-2 hover:underline">
+            smileupnepal@gmail.com
           </a>
         </address>
         <p className="text-xs text-slate-400" suppressHydrationWarning>
