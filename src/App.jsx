@@ -57,8 +57,8 @@ function Hero() {
       <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-[max(3rem,env(safe-area-inset-top))] text-center">
         <div className="animate-rise relative">
           <div className="absolute inset-0 -m-3 rounded-full bg-white/15 blur-md" />
-          <div className="animate-float relative flex size-28 items-center justify-center rounded-full bg-white p-6 text-cyan-700 shadow-2xl shadow-sky-950/40 ring-8 ring-white/20">
-            <ToothMark className="size-full" />
+          <div className="animate-float relative flex size-28 items-center justify-center rounded-full bg-white p-4 shadow-2xl shadow-sky-950/40 ring-8 ring-white/20">
+            <img src={`${import.meta.env.BASE_URL}logo-tooth.png`} alt="" width="280" height="320" className="h-full w-auto object-contain" />
           </div>
         </div>
 
