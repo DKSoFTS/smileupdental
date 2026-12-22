@@ -43,7 +43,7 @@ function Sparkle({ className, style }) {
   )
 }
 
-// The clinic's printed logo lettering (public/image.png): pink "SMILE UP" with a toothbrush for the U,
+// The clinic's printed logo lettering: pink "SMILE UP" with a toothbrush for the U,
 // blue serif "DENTAL CLINIC" and a red italic tagline. The text stays real text for search engines and screen readers.
 function Wordmark({ style }) {
   return (
@@ -76,7 +76,7 @@ function Wordmark({ style }) {
 }
 
 function Hero() {
-  // Light sky-blue backdrop, like the clinic's printed logo (public/image.png).
+  // Light sky-blue backdrop, like the clinic's printed logo.
   return (
     <header className="relative isolate overflow-hidden bg-gradient-to-b from-[#6fcbf6] via-[#d2f0fc] via-60% to-slate-50 pb-20 text-slate-700 dark:from-[#0b4f74] dark:via-[#0b2a45] dark:to-slate-950 dark:text-slate-200">
       <div className="absolute -top-20 left-1/2 -z-10 size-80 -translate-x-1/2 rounded-full bg-white/50 blur-3xl dark:bg-sky-400/10" />

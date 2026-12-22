@@ -1,6 +1,8 @@
 # Smile Up Dental Clinic: Ranibarichowk, Samakhusi, Kathmandu, Nepal
 
-The clinic's link page: the page people land on when they scan the clinic's QR code. It has one-tap buttons for WhatsApp and phone, links to Facebook, Instagram and TikTok, the clinic's Google Maps location, and the latest TikTok videos.
+The clinic's link page: the page people land on when they scan the clinic's QR code. It has one-tap buttons for WhatsApp and phone, the clinic's email, links to Facebook, Instagram and TikTok, the clinic's Google Maps location, and the latest TikTok videos.
+
+The header follows the clinic's printed logo: the cartoon tooth, "SMILE UP" with a toothbrush for the U, "DENTAL CLINIC" and the tagline "... your smile, our concern", on a sky-blue background. The page has a light and a dark mode.
 
 | | |
 |---|---|
@@ -26,11 +28,12 @@ Most changes need only these files:
 |---|---|
 | Buttons and links: WhatsApp, phone, social profiles, map card | [`src/links.js`](src/links.js) |
 | The "Latest from us" tabs: TikTok username, map search, Facebook Page | `embeds` in [`src/links.js`](src/links.js) |
-| Clinic details for search engines: address, phone, map pin, profiles | [`src/site.js`](src/site.js) |
+| Clinic details for search engines: address, phone, email, map pin, profiles | [`src/site.js`](src/site.js) |
 | Page title, description and link-preview text | [`index.html`](index.html) |
-| Layout, headings and the About text | [`src/App.jsx`](src/App.jsx) |
+| Layout, headings, the header's email and the About text | [`src/App.jsx`](src/App.jsx) |
+| Logo colours, fonts and the dark-mode colours | [`src/index.css`](src/index.css) |
 
-When the phone number, address or social profiles change, update them in `links.js`, `site.js` **and** `index.html`.
+When the phone number, address or social profiles change, update them in `links.js`, `site.js` **and** `index.html`. The address and email also appear in the header, About text and footer in `App.jsx`.
 
 ## Development
 
@@ -53,6 +56,8 @@ public/                 Copied as-is into the build
   qr-code.png           Full-size black QR code for printing (linked from print materials; keep this path)
   qr-code-color.png     QR code in the site's colours (1200 px), offered by the page's download button
   qr-code-small.png     Small coloured copy shown on the page
+  logo-tooth.png        The cartoon tooth from the clinic's logo, shown at the top of the page
+  logo-brush-u.png      The toothbrush "U" from the logo, used in the "SMILE UP" heading
   og-image.jpg          Preview image for links shared on WhatsApp, Facebook, etc.
   apple-touch-icon.png  iPhone home-screen icon
   favicon.svg           Browser tab icon
@@ -61,6 +66,8 @@ src/
   App.jsx               The page
   LatestPosts.jsx       "Latest from us" tabs (TikTok, map); load only when tapped
   ShareCard.jsx         "Share us" card: QR code, share, copy link, download
+  ThemeToggle.jsx       Light/dark mode button
+  index.css             Fonts, logo colours, animations, dark-mode colours
   links.js              All buttons and links
   site.js               Clinic details and schema.org structured data
   entry-server.jsx      Renders the page to HTML at build time
@@ -79,6 +86,26 @@ scripts/prerender.mjs   Writes the rendered HTML into dist/index.html
 The published HTML already contains the whole page, so search engines and link previews see it without running JavaScript. In the browser, React then attaches to that HTML (`hydrateRoot` in `src/main.jsx`) to make the buttons and tabs work.
 
 Code that only works in a browser (`window`, `navigator`, screen sizes) must run inside `useEffect` or an event handler, never while a component renders.
+
+## Logo, fonts and colours
+
+The header recreates the clinic's printed logo with real text, so search engines and screen readers read "Smile Up Dental Clinic":
+
+| Part | Font | Colour (light / dark mode) |
+|---|---|---|
+| SMILE UP | Audiowide | pink `#c80e62` / `#ec4f95` |
+| DENTAL CLINIC, section headings | Arvo | blue `#00a3e4` / `#38bdf8` |
+| ... your smile, our concern | Rubik ExtraBold Italic | red `#b61213` / `#f87171` |
+
+The fonts are close matches to the printed logo, not the original typefaces. They come from the `@fontsource` npm packages and are served with the site, not loaded from Google Fonts. The colours are the `--color-brand-*` variables in `src/index.css` and are used in classes such as `text-brand-pink`.
+
+## Dark mode
+
+The page starts in the visitor's device setting (light or dark). The sun/moon button at the top right switches modes, and the choice is saved in the browser (`localStorage`, key `theme`) for later visits.
+
+- Dark mode is the `dark` class on `<html>`. Style it with Tailwind's `dark:` prefix, for example `bg-white dark:bg-slate-900`.
+- A small script in the `<head>` of `index.html` applies the saved choice before the page appears, so it never flashes the wrong colours. `src/ThemeToggle.jsx` holds the button. The browser-bar colours (`#6fcbf6` light, `#0b4f74` dark) appear in both files, so change them in both.
+- Visitors with JavaScript turned off always see light mode.
 
 ## Deployment
 
