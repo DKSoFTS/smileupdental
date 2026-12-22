@@ -77,7 +77,7 @@ function Wordmark({ style }) {
 function Hero() {
   // Light sky-blue backdrop, like the clinic's printed logo (public/image.png).
   return (
-    <header className="relative isolate overflow-hidden bg-gradient-to-b from-[#9adbf9] via-[#e2f6fd] to-slate-50 pb-20 text-slate-700">
+    <header className="relative isolate overflow-hidden bg-gradient-to-b from-[#6fcbf6] via-[#d2f0fc] via-60% to-slate-50 pb-20 text-slate-700">
       <div className="absolute -top-20 left-1/2 -z-10 size-80 -translate-x-1/2 rounded-full bg-white/50 blur-3xl" />
 
       <Sparkle className="animate-twinkle absolute top-16 left-[14%] size-4 text-white" />
