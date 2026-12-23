@@ -2,7 +2,7 @@
 /* Wordmark fonts, chosen to echo the clinic's printed logo. */
 @import '@fontsource/audiowide/latin-400.css';
 @import '@fontsource/arvo/latin-400.css';
-@import '@fontsource/rubik/latin-800-italic.css';
+@import '@fontsource/rubik/latin-400-italic.css';
 @import 'tailwindcss';
 
 /* Dark mode is a class on <html>, set by the script in index.html and the toggle button (src/ThemeToggle.jsx). */

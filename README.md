@@ -95,7 +95,7 @@ The header recreates the clinic's printed logo with real text, so search engines
 |---|---|---|
 | SMILE UP | Audiowide | pink `#c80e62` / `#ec4f95` |
 | DENTAL CLINIC, section headings | Arvo | blue `#00a3e4` / `#38bdf8` |
-| ... your smile, our concern | Rubik ExtraBold Italic | red `#b61213` / `#f87171` |
+| ... your smile, our concern | Rubik Regular Italic | red `#b61213` / `#f87171` |
 
 The fonts are close matches to the printed logo, not the original typefaces. They come from the `@fontsource` npm packages and are served with the site, not loaded from Google Fonts. The colours are the `--color-brand-*` variables in `src/index.css` and are used in classes such as `text-brand-pink`.
 

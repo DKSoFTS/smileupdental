@@ -68,7 +68,7 @@ function Wordmark({ style }) {
           Dental Clinic
         </span>
       </h1>
-      <p className="mt-[0.3em] font-tagline text-[0.36em] font-extrabold text-brand-red italic">
+      <p className="mt-[0.3em] font-tagline text-[max(10px,0.23em)] font-normal text-brand-red italic">
         ... your smile, our concern
       </p>
     </div>
